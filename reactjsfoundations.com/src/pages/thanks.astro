@@ -14,4 +14,16 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    // Count one lead per submission. Opening or reloading this page on its own doesn't count.
+    (function () {
+      try {
+        var interest = sessionStorage.getItem('contact-form-interest');
+        if (!interest) return;
+        sessionStorage.removeItem('contact-form-interest');
+        gtag('event', 'generate_lead', { interest: interest });
+      } catch (e) {}
+    })();
+  </script>
 </Base>
