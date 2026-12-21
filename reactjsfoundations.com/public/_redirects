@@ -8,6 +8,10 @@
 
 # The book's runnable code examples now live under /examples
 /Listing01-01/*       /examples/Listing01-01/:splat  301!
+/listing1204/*        /examples/listing1204/:splat  301!
+/listing1205/*        /examples/listing1205/:splat  301!
+/listing1206/*        /examples/listing1206/:splat  301!
+/aboutUs/*            /examples/aboutUs/:splat  301!
 /Listing630            /examples/Listing630  301!
 /Listing631            /examples/Listing631  301!
 /Listing632            /examples/Listing632  301!
