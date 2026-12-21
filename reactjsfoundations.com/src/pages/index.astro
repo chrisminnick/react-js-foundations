@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { book, reviews } from '../data/site.js';
+---
+
+<Base title="ReactJS Foundations by Chris Minnick: the book, React updates and React training">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">The approachable guide to React</p>
+        <h1>{book.title}</h1>
+        <p class="subtitle">{book.subtitle}</p>
+        <p class="lead">
+          A clear, hands-on introduction to building user interfaces with React, from your first
+          component to routing, data fetching, context, and accessibility. Written by Chris Minnick,
+          who has been teaching React to developers since 2015.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/book/#buy">Buy the book</a>
+          <a class="btn btn-outline" href={book.googleBooks}>Preview Chapter 1</a>
+        </div>
+      </div>
+      <Cover />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What readers say</p>
+      <h2 style="margin-top:0">Five-star reviews</h2>
+      <div class="reviews">
+        {
+          reviews.map((text) => (
+            <blockquote class="review">
+              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <p>"{text}"</p>
+            </blockquote>
+          ))
+        }
+      </div>
+      <p style="text-align:right"><a href={book.reviews}>Read more reviews on Amazon</a></p>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <p class="eyebrow">Start here</p>
+      <h2 style="margin-top:0">Learn React, keep up with React, or bring React to your team</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>The book</h3>
+          <p>
+            What's inside, the full chapter list, where to buy it, and the downloadable code for every
+            listing.
+          </p>
+          <a class="more" href="/book/">About the book →</a>
+        </div>
+        <div class="card">
+          <h3>What's new in React</h3>
+          <p>
+            React has changed since the book came out. Here's what's new, what's gone, and which
+            chapters it affects.
+          </p>
+          <a class="more" href="/whats-new/">See what's changed →</a>
+        </div>
+        <div class="card">
+          <h3>Training and courseware</h3>
+          <p>
+            Instructor-led React courses for teams, and licensed courseware for training companies,
+            from the author of the book.
+          </p>
+          <a class="more" href="/training/">Explore training →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="wrap narrow">
+      <p class="eyebrow">For teams and training companies</p>
+      <h2 style="margin-top:0">Need React training for your developers?</h2>
+      <p class="lead">
+        Chris teaches beginner through advanced React courses, live online or on site, and licenses
+        his courseware to training providers.
+      </p>
+      <div class="actions">
+        <a class="btn btn-light" href="/contact/?interest=training">Ask about training</a>
+        <a class="btn" href="/contact/?interest=courseware">License courseware</a>
+      </div>
+    </div>
+  </section>
+</Base>

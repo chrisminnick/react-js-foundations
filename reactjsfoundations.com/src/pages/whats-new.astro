@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Last reviewed against react.dev/blog in December 2026.
+const updated = 'December 2026';
+---
+
+<Base
+  title="What's New in React Since ReactJS Foundations"
+  description="React 19, the React Compiler, Server Components, the end of Create React App, and more: what's changed since ReactJS Foundations came out, and which chapters each change affects."
+>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">Keeping up with React</p>
+      <h1>What's new in React since the book</h1>
+      <p class="lead">
+        ReactJS Foundations still teaches the core of React: components, JSX, props, state, hooks,
+        and data flow. But React has kept moving. Here's what's changed, and what it means for the
+        code in each chapter.
+      </p>
+      <p><small>Last updated {updated}.</small></p>
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#cra">Create React App is retired</a></li>
+          <li><a href="#react-19">React 19</a></li>
+          <li><a href="#removed">What React 19 removed</a></li>
+          <li><a href="#server">Server Components and Server Functions</a></li>
+          <li><a href="#compiler">The React Compiler</a></li>
+          <li><a href="#react-19-2">React 19.2: Activity and useEffectEvent</a></li>
+          <li><a href="#react-19-3">React 19.3: View Transitions and Fragment refs</a></li>
+          <li><a href="#ecosystem">Routing, data fetching, and the wider ecosystem</a></li>
+          <li><a href="#foundation">The React Foundation</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap narrow">
+      <article class="change" id="cra">
+        <h2>Create React App is retired</h2>
+        <p class="when">February 2025</p>
+        <p>
+          The React team deprecated Create React App for new projects. For a new app, they now
+          recommend starting with a framework such as Next.js or React Router, or with a build tool
+          such as Vite, Parcel, or Rsbuild.
+        </p>
+        <p>For a plain client-side app like the ones in the book, Vite is the simplest swap:</p>
+        <p><code>npm create vite@latest my-app -- --template react</code></p>
+        <p class="book-note">
+          <strong>In the book:</strong> anywhere you see <code>npx create-react-app</code>, use Vite
+          instead. Vite's dev server runs with <code>npm run dev</code> rather than
+          <code>npm start</code>, and builds go to <code>dist</code> rather than <code>build</code>.
+          The deployment chapter (14) and the from-scratch toolchain chapter (15) are the most
+          affected.
+        </p>
+      </article>
+
+      <article class="change" id="react-19">
+        <h2>React 19</h2>
+        <p class="when">December 2024</p>
+        <p>React 19 was the biggest release since hooks. The highlights:</p>
+        <ul>
+          <li>
+            <strong>Actions.</strong> Pass an async function to a form's <code>action</code> prop,
+            or start one with <code>useTransition</code>, and React tracks the pending state, errors,
+            and form resets for you.
+          </li>
+          <li>
+            <strong>New hooks for forms and async work:</strong> <code>useActionState</code>,
+            <code>useFormStatus</code>, and <code>useOptimistic</code>.
+          </li>
+          <li>
+            <strong><code>use()</code></strong> reads a promise or a context, and unlike other hooks it
+            can be called inside conditions and loops.
+          </li>
+          <li>
+            <strong><code>ref</code> is a regular prop</strong> for function components, so you
+            rarely need <code>forwardRef</code> any more.
+          </li>
+          <li>
+            <strong><code>&lt;Context&gt;</code> works as a provider</strong>, so you can write
+            <code>&lt;ThemeContext value=&#123;theme&#125;&gt;</code> instead of
+            <code>&lt;ThemeContext.Provider&gt;</code>.
+          </li>
+          <li>
+            <strong>Document metadata.</strong> Render <code>&lt;title&gt;</code>,
+            <code>&lt;meta&gt;</code>, and <code>&lt;link&gt;</code> from any component and React moves
+            them into the document head. Libraries like React Helmet are no longer required.
+          </li>
+          <li>
+            <strong>Better errors.</strong> Clearer hydration error messages, and new root options
+            (<code>onCaughtError</code> and <code>onUncaughtError</code>) for reporting errors.
+          </li>
+        </ul>
+        <p class="book-note">
+          <strong>In the book:</strong> the Forms chapter (8) is where Actions and the new form hooks
+          matter most. In the Refs chapter (9), a function component can now accept a <code>ref</code> like any other prop, the Context API chapter
+          (17) can use <code>&lt;Context&gt;</code> as a provider, and the data fetching chapter (16)
+          pairs well with <code>use()</code> and Suspense.
+        </p>
+      </article>
+
+      <article class="change" id="removed">
+        <h2>What React 19 removed</h2>
+        <p class="when">December 2024</p>
+        <p>
+          React 19 also removed APIs that had been deprecated for years. If you're running older
+          code from the book against React 19, these are the things that break:
+        </p>
+        <ul>
+          <li>
+            <code>ReactDOM.render</code> and <code>ReactDOM.hydrate</code>. Use
+            <code>createRoot</code> and <code>hydrateRoot</code> from <code>react-dom/client</code>.
+          </li>
+          <li><code>propTypes</code> checks and <code>defaultProps</code> on function components. Use TypeScript and default parameter values instead.</li>
+          <li>String refs and the legacy context API (<code>contextTypes</code>) in class components.</li>
+          <li><code>findDOMNode</code>, <code>unmountComponentAtNode</code>, and <code>React.createFactory</code>.</li>
+          <li><code>react-dom/test-utils</code>. Import <code>act</code> from <code>react</code> instead.</li>
+        </ul>
+        <p class="book-note">
+          <strong>In the book:</strong> listings in chapters 1, 6, 15, and 18 call
+          <code>ReactDOM.render</code>, and the React Data Flow chapter (6) uses PropTypes. Class
+          components themselves still work, but function components with hooks are the norm.
+        </p>
+      </article>
+
+      <article class="change" id="server">
+        <h2>Server Components and Server Functions</h2>
+        <p class="when">Stable in React 19, December 2024</p>
+        <p>
+          React Server Components render ahead of time or on the server and send no JavaScript to
+          the browser for themselves. Server Functions (marked with <code>"use server"</code>) let
+          client components call code that runs on the server. You use these through a framework,
+          most commonly the Next.js App Router or React Router's framework mode.
+        </p>
+        <p>
+          Server Components had serious security fixes in December 2025, so keep React and your
+          framework up to date if you use them.
+        </p>
+        <p class="book-note">
+          <strong>In the book:</strong> everything in the book is client-side React, which is still
+          fully supported. Server Components are an additional way to build, not a replacement.
+        </p>
+      </article>
+
+      <article class="change" id="compiler">
+        <h2>The React Compiler</h2>
+        <p class="when">Version 1.0, October 2025</p>
+        <p>
+          The React Compiler is a build-time tool that memoizes your components and hooks
+          automatically. With it turned on, most uses of <code>useMemo</code>,
+          <code>useCallback</code>, and <code>React.memo</code> become unnecessary. It ships with
+          updated lint rules that flag code breaking the Rules of React.
+        </p>
+        <p class="book-note">
+          <strong>In the book:</strong> the performance hooks covered in the hooks chapter (11) still
+          work and are still worth understanding, but in a project using the compiler you'll reach for
+          them far less often.
+        </p>
+      </article>
+
+      <article class="change" id="react-19-2">
+        <h2>React 19.2: Activity and useEffectEvent</h2>
+        <p class="when">October 2025</p>
+        <ul>
+          <li>
+            <strong><code>&lt;Activity&gt;</code></strong> hides part of the UI while keeping its
+            state, and can prepare hidden UI in the background.
+          </li>
+          <li>
+            <strong><code>useEffectEvent</code></strong> lets an effect call the latest version of a
+            function without listing it as a dependency, which fixes a long-standing source of extra
+            effect runs.
+          </li>
+          <li>
+            <strong>React Performance Tracks</strong> show React's work in the browser's performance
+            profiler.
+          </li>
+        </ul>
+        <p class="book-note">
+          <strong>In the book:</strong> <code>useEffectEvent</code> is a useful addition to the
+          <code>useEffect</code> material in the hooks chapter (11), and the performance tracks add to
+          the React DevTools chapter (5).
+        </p>
+      </article>
+
+      <article class="change" id="react-19-3">
+        <h2>React 19.3: View Transitions and Fragment refs</h2>
+        <p class="when">September 2026</p>
+        <ul>
+          <li>
+            <strong><code>&lt;ViewTransition&gt;</code></strong> animates elements as they enter,
+            leave, or move, using the browser's View Transitions API.
+          </li>
+          <li>
+            <strong>Fragment refs</strong> let you attach a ref to a <code>&lt;Fragment&gt;</code> to
+            add event listeners to, focus, or observe its children without a wrapper element.
+          </li>
+        </ul>
+        <p class="book-note">
+          <strong>In the book:</strong> Fragment refs extend what the Refs chapter (9) covers, and
+          View Transitions give you built-in animation for route and state changes.
+        </p>
+      </article>
+
+      <article class="change" id="ecosystem">
+        <h2>Routing, data fetching, and the wider ecosystem</h2>
+        <ul>
+          <li>
+            <strong>React Router 7</strong> (late 2024) merged with Remix. It can be used as a plain
+            routing library, much like version 6, or as a full framework with data loading and server
+            rendering. The book's examples use React Router 5; an updated version of the routing
+            chapter's code for version 6 is <a href="https://github.com/chrisminnick/react-js-foundations">in
+            the book's GitHub repo</a>.
+          </li>
+          <li>
+            <strong>React Query is now TanStack Query.</strong> The ideas in the data fetching chapter
+            (16) carry over, with a renamed package and some API changes.
+          </li>
+          <li>
+            <strong>TypeScript is the default</strong> for most new React projects, and Vite and the
+            major frameworks set it up for you.
+          </li>
+          <li>
+            <strong>AI coding assistants</strong> are now part of everyday React work. They're most
+            useful when you understand the fundamentals well enough to judge what they write, which is
+            exactly what the book teaches.
+          </li>
+        </ul>
+      </article>
+
+      <article class="change" id="foundation">
+        <h2>The React Foundation</h2>
+        <p class="when">Launched February 2026</p>
+        <p>
+          React and React Native moved from Meta to the React Foundation, hosted by the Linux
+          Foundation, with a new independent technical governance structure.
+        </p>
+      </article>
+
+      <div class="course" style="margin-top:3rem">
+        <h3>Want your team caught up on modern React?</h3>
+        <p>
+          My <a href="/training/">Advanced React Development</a> course covers React 19, the React
+          Compiler, Server Components, React Router 7, Next.js, and TanStack Query, with hands-on
+          labs.
+        </p>
+        <a class="btn" href="/contact/?interest=training">Ask about training</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+# Netlify reads this file from the site's base directory (this folder).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 needs Node 22.23 or newer
+  NODE_VERSION = "22"

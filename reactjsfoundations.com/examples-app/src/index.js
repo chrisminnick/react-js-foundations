@@ -5,7 +5,7 @@ import App from './App';
 import ScrollToTop from './ScrollToTop';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <Router>
+  <Router basename={process.env.PUBLIC_URL || ''}>
     <ScrollToTop>
       <App />
     </ScrollToTop>

@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import { social } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'ReactJS Foundations by Chris Minnick: the approachable guide to building user interfaces with React, plus React training and courseware for teams.',
+} = Astro.props;
+
+const nav = [
+  { href: '/book/', label: 'The Book' },
+  { href: '/whats-new/', label: "What's New in React" },
+  { href: '/training/', label: 'Training & Courseware' },
+  { href: '/examples/', label: 'Code Examples' },
+  { href: '/about/', label: 'About Chris' },
+];
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/cover.jpg', Astro.site)} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GVT9Z3S6EH"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-GVT9Z3S6EH');
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">ReactJS Foundations</a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={path.startsWith(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li><a class="btn btn-small" href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          &copy; {new Date().getFullYear()} Chris Minnick &middot;
+          <a href={social.watzthis}>WatzThis, Inc.</a>
+        </p>
+        <ul class="footer-links">
+          <li><a href={social.website}>chrisminnick.com</a></li>
+          <li><a href={social.linkedin}>LinkedIn</a></li>
+          <li><a href={social.github}>GitHub</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

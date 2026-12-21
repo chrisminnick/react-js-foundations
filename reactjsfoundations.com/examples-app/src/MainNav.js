@@ -9,7 +9,7 @@ function MainNav() {
           <div className="Collapsible">
             <span className="Collapsible__trigger is-closed no-arrow">
               <Link to="/" style={{ color: '#b4032d' }}>
-                Home
+                All Code Examples
               </Link>
             </span>
           </div>
@@ -17,32 +17,20 @@ function MainNav() {
         <li>
           <div className="Collapsible">
             <span className="Collapsible__trigger is-closed no-arrow">
-              <Link to="/blog" style={{ color: '#b4032d' }}>
-                Blog and Errata
-              </Link>
+              <a href="/" style={{ color: '#b4032d' }}>
+                Back to ReactJSFoundations.com
+              </a>
             </span>
           </div>
         </li>
         <li>
           <div className="Collapsible">
             <span className="Collapsible__trigger is-closed no-arrow">
-              <Link to="/WhereToBuy" style={{ color: '#b4032d' }}>
+              <a href="/book/#buy" style={{ color: '#b4032d' }}>
                 Buy the Book
-              </Link>
+              </a>
             </span>
           </div>
-        </li>
-        <li>
-          <Collapsible trigger="About the Book">
-            <ul>
-              <li>
-                <Link to="/intro">Introduction</Link>
-              </li>
-              <li>
-                <Link to="/AboutChrisMinnick">About Chris Minnick</Link>
-              </li>
-            </ul>
-          </Collapsible>
         </li>
         <li>
           <Collapsible trigger="Chapter 1 - Hello, World!">

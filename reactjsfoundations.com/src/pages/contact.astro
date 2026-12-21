@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contact Chris Minnick about React training, courseware, or the book"
+  description="Ask about React training for your team, licensing React courseware, or ReactJS Foundations."
+>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk</h1>
+      <p class="lead">
+        Ask about training for your team, licensing courseware, or anything about the book. I'll get
+        back to you by email.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap narrow">
+      <!-- Netlify Forms handles submissions. Notification email is set in the
+           Netlify dashboard: Site configuration > Forms > Form notifications. -->
+      <form
+        class="contact"
+        name="contact"
+        method="POST"
+        action="/thanks/"
+        data-netlify="true"
+        netlify-honeypot="company-website"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden">
+          <label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div class="row">
+          <label>Your name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+        </div>
+
+        <div class="row">
+          <label>Company <span class="optional">(optional)</span>
+            <input name="company" autocomplete="organization" />
+          </label>
+          <label>I'm interested in
+            <select name="interest" id="interest" required>
+              <option value="training">React training for my team</option>
+              <option value="courseware">Licensing React courseware</option>
+              <option value="book">A question about the book</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+        </div>
+
+        <label>How many people would take the training? <span class="optional">(optional)</span>
+          <select name="team-size">
+            <option value="">Choose one</option>
+            <option>1 to 5</option>
+            <option>6 to 15</option>
+            <option>16 to 30</option>
+            <option>More than 30</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+
+        <label>Message
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+
+        <div><button class="btn" type="submit">Send message</button></div>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Preselect the topic from links like /contact/?interest=courseware
+    (function () {
+      var interest = new URLSearchParams(location.search).get('interest');
+      var select = document.getElementById('interest');
+      if (interest && select && select.querySelector('option[value="' + interest + '"]')) {
+        select.value = interest;
+      }
+    })();
+  </script>
+</Base>

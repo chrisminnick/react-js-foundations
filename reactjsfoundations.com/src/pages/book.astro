@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { book, chapters, retailers } from '../data/site.js';
+---
+
+<Base
+  title="About ReactJS Foundations by Chris Minnick"
+  description="What's in ReactJS Foundations, the full chapter list, where to buy it, and the code for every listing."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">The book</p>
+        <h1>{book.title}</h1>
+        <p class="subtitle">{book.subtitle}</p>
+        <p>
+          <em>{book.fullTitle}</em> by {book.author}. Published by {book.publisher}. ISBN {book.isbn}.
+          Available in paperback and ebook.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#buy">Where to buy</a>
+          <a class="btn btn-outline" href={book.googleBooks}>Preview Chapter 1 free</a>
+        </div>
+      </div>
+      <Cover />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2 style="margin-top:0">Why this book?</h2>
+      <p>
+        My aim with this book is to provide a thorough explanation of React and the React ecosystem
+        along with hands-on code that will prepare you to quickly start using React productively in
+        the real world.
+      </p>
+      <p>
+        I've been a web developer since 1997 and programming in JavaScript since 1998. I've been
+        teaching web development since 2000 and teaching React since 2015. I've written weeklong
+        in-person React courses, short and long video courses, and I've taught React on three
+        continents to web developers, Java and C programmers, COBOL programmers, database and
+        network administrators, project managers, designers, and college students.
+      </p>
+      <p>
+        React has gone through several major changes in how components are written, and that's left
+        a pileup of outdated and often wrong example code and tutorials. This book is a solid and
+        complete guide to the most important features, concepts, and syntax you'll use in React.
+      </p>
+      <p>
+        React keeps moving, so I keep a list of <a href="/whats-new/">what's changed since the book
+        came out</a> and which chapters each change affects.
+      </p>
+      <p><em>— Chris Minnick</em></p>
+
+      <h2>What's inside</h2>
+      <ol class="chapter-list">
+        {chapters.map((c) => <li>{c}</li>)}
+      </ol>
+
+      <h2 id="buy">Where to buy</h2>
+      <p>{book.title} is available anywhere computer books are sold, including:</p>
+      <ul class="retailers">
+        {retailers.map((r) => <li><a class="btn btn-outline btn-small" href={r.url}>{r.name}</a></li>)}
+      </ul>
+
+      <h2>Code for every listing</h2>
+      <ul class="check-list">
+        <li>
+          <a href={book.github}>Download the code from GitHub</a>, report issues, and ask or answer
+          questions in the discussion area.
+        </li>
+        <li><a href={book.codesandbox}>Play with the code on CodeSandbox</a>.</li>
+        <li><a href="/examples/">Run the examples in your browser</a>, chapter by chapter.</li>
+      </ul>
+
+      <h2>Teaching a React course?</h2>
+      <p>
+        The book works well as a course text. I also license complete React courseware and teach
+        React to teams. <a href="/training/">See training and courseware</a>.
+      </p>
+    </div>
+  </section>
+</Base>
