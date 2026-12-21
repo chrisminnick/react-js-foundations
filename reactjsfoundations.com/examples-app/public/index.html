@@ -27,6 +27,16 @@
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-GVT9Z3S6EH"
     ></script>
+    <script>
+      // Configure once. GA4 enhanced measurement counts route changes itself, so
+      // calling config again on each route would count every page twice.
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-GVT9Z3S6EH');
+    </script>
     <style>
       body {
         margin: 0;

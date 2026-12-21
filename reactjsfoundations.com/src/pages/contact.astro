@@ -82,5 +82,12 @@ import Base from '../layouts/Base.astro';
         select.value = interest;
       }
     })();
+
+    // Remember the topic so /thanks/ can count one lead in Google Analytics.
+    document.querySelector('form[name="contact"]').addEventListener('submit', function (event) {
+      try {
+        sessionStorage.setItem('contact-form-interest', new FormData(event.target).get('interest'));
+      } catch (e) {}
+    });
   </script>
 </Base>

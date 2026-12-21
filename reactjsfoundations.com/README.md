@@ -23,3 +23,11 @@ npm run build                     # build the site and the examples app into dis
 ## Contact form
 
 The contact form uses Netlify Forms. Submissions show up in the Netlify dashboard under Forms. Set where notification emails go in Site configuration > Forms > Form notifications.
+
+## Analytics
+
+Google Analytics 4.
+
+| Event | When it fires |
+| --- | --- |
+| `generate_lead` | A contact form submission reaches `/thanks/`. Includes `interest`. |

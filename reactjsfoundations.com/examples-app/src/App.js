@@ -1,6 +1,5 @@
 import { lazy } from 'react';
 import { routes } from './routes';
-import usePageTracking from './usePageTracking';
 import Helmet from 'react-helmet';
 import CodeLinks from './CodeLinks';
 import { Suspense } from 'react';
@@ -10,7 +9,6 @@ import { SocialIcon } from 'react-social-icons';
 const MainNav = lazy(() => import('./MainNav'));
 
 function App(props) {
-  usePageTracking();
   const location = useLocation();
   return (
     <>
