@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// TODO(Chris): confirm course lengths, add any other React courses, and decide
-// whether to list prices or keep "contact for a quote".
+// Course details come from the WatzThis courseware catalog
+// (https://www.watzthis.com/courseware/).
+const pricePerStudentDay = 40;
+const catalog = 'https://www.watzthis.com/courseware/';
+
 const courses = [
   {
     name: 'Advanced React Development',
-    meta: '3 days · hands-on labs · updated 2026',
+    meta: '3 days · hands-on labs · updated for 2026',
+    outline: 'https://www.watzthis.com/courseware/advanced-react-development/',
     summary:
-      "For developers who already know React fundamentals and want to work the way modern React teams do. Built on React 19, with eight hands-on labs that take a real app from legacy code to a modern, tested, optimized codebase.",
+      'Brings working React developers up to current standards. Built on React 19, with eight hands-on labs that take a real app from legacy code to a modern, tested, optimized codebase.',
     topics: [
       'Modernizing a legacy React app',
       'Routing and authentication with React Router 7 and Next.js',
@@ -21,28 +25,41 @@ const courses = [
     ],
   },
   {
-    name: 'Professional ReactJS',
-    meta: 'Hands-on labs · React 19 and Vite',
+    name: 'Professional ReactJS Development',
+    meta: '3 or 5 days · also available with TypeScript',
+    outline: 'https://www.watzthis.com/courseware/professional-reactjs-development/',
+    outlineTs: 'https://www.watzthis.com/courseware/professional-reactjs-development-using-typescript/',
     summary:
-      'A complete path from first component to production-ready patterns, built around twenty labs in which students build and extend a real application.',
+      'A complete introduction to modern front-end development with React, for experienced developers in any language. Students spend most of the course building a real-world e-commerce shopping cart.',
     topics: [
-      'Getting started with Vite and React',
-      'Components, props, state, events, and lifecycle',
-      'Styling React components',
-      'Context and custom hooks',
-      'Converting an app to TypeScript',
-      'Testing with React Testing Library',
-      'Redux and Redux Thunk',
-      'Routing with React Router',
-      'Micro-frontends with single-spa',
+      'Modern JavaScript, modules, and JSX',
+      'Components, props, state, events, and forms',
+      'Styling, refs, lifecycle, and error boundaries',
+      'Data fetching, hooks, and custom hooks',
+      'React with TypeScript',
+      'Patterns and best practices',
+      'Test-driven development with Jest and React Testing Library',
+      'Redux and Redux Toolkit',
+      'Routing and deployment',
+      'Micro-frontends and GraphQL',
     ],
   },
   {
     name: 'Introduction to React Native',
-    meta: 'Hands-on labs',
+    meta: '3 days · hands-on labs',
+    outline: 'https://www.watzthis.com/courseware/introduction-to-react-native/',
     summary:
-      'Take your React skills to mobile and build apps for iOS and Android with React Native.',
-    topics: [],
+      'Build native iOS and Android apps with JavaScript and React. Especially useful for React web developers moving into mobile.',
+    topics: [
+      'Setting up with the React Native CLI and Expo',
+      'Building user interfaces with core components',
+      'Managing state',
+      'Forms with react-hook-form',
+      'Connecting to a GraphQL server',
+      'Platform-specific code',
+      'App security best practices',
+      'Development vs. production builds, and deploying apps',
+    ],
   },
 ];
 ---
@@ -83,10 +100,9 @@ const courses = [
         <div>
           <h3>Courseware for training companies</h3>
           <ul class="check-list">
-            <li>Slide decks, lab manuals, starter files, and solutions</li>
-            <li>Instructor notes so your trainers can teach it with confidence</li>
+            <li>Slides, instructor notes, hands-on labs, and complete source code</li>
             <li>Kept up to date as React changes</li>
-            <li>Licensing to fit your catalog</li>
+            <li>Licensed per student, per day</li>
           </ul>
         </div>
       </div>
@@ -96,23 +112,34 @@ const courses = [
   <section class="section-soft">
     <div class="wrap narrow">
       <h2 style="margin-top:0">React courses</h2>
+      <p class="price">
+        <strong>${pricePerStudentDay} per student, per day</strong> for any course.
+      </p>
       {
         courses.map((c) => (
           <div class="course" style="background:#fff">
             <h3>{c.name}</h3>
             <p class="meta">{c.meta}</p>
             <p>{c.summary}</p>
-            {c.topics.length > 0 && (
-              <ul class="check-list">
-                {c.topics.map((t) => <li>{t}</li>)}
-              </ul>
-            )}
+            <ul class="check-list">
+              {c.topics.map((t) => <li>{t}</li>)}
+            </ul>
+            <p>
+              <a href={c.outline}>Full course outline</a>
+              {c.outlineTs && (
+                <>
+                  {' · '}
+                  <a href={c.outlineTs}>TypeScript edition</a>
+                </>
+              )}
+            </p>
           </div>
         ))
       }
       <p>
-        Need something else? I also write custom courses on JavaScript, web development, and AI for
-        developers. <a href="/contact/?interest=other">Tell me what you're looking for</a>.
+        Need something else? See the <a href={catalog}>full WatzThis course catalog</a>, which also
+        covers JavaScript, Vue, Node.js, and AI. I also write custom courses.
+        <a href="/contact/?interest=other">Tell me what you're looking for</a>.
       </p>
     </div>
   </section>
@@ -121,8 +148,8 @@ const courses = [
     <div class="wrap narrow">
       <h2 style="margin-top:0">Get a quote</h2>
       <p class="lead">
-        Tell me about your team or your training catalog, and I'll get back to you with options and
-        pricing.
+        Courses are ${pricePerStudentDay} per student, per day. Tell me about your team or your
+        training catalog, and I'll get back to you with dates and options.
       </p>
       <a class="btn btn-light" href="/contact/?interest=training">Contact me</a>
     </div>
