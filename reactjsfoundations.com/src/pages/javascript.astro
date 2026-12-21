@@ -43,7 +43,6 @@ import { jsAio } from '../data/site.js';
           jsAio.books.map((b) => (
             <li class={b.react ? 'highlight' : undefined}>
               <strong>{b.name}</strong>
-              {b.react && <span class="tag">React</span>}
               <br />
               <span>{b.summary}</span>
             </li>
