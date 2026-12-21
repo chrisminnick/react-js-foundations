@@ -8,7 +8,7 @@ const usePageTracking = () => {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         'event': 'Pageview',
-        'pagePath': 'https://www.reactjsfoundations.com/'+location.pathname + location.search,
+        'pagePath': 'https://www.reactjsfoundations.com/examples'+location.pathname + location.search,
        });
       function gtag(){window.dataLayer.push(arguments);}
       gtag('js', new Date());

@@ -1,0 +1,10 @@
+---
+import { book } from '../data/site.js';
+const { width = 320 } = Astro.props;
+---
+<a class="cover" href="/book/">
+  <picture>
+    <source srcset={book.coverWebp} type="image/webp" />
+    <img src={book.cover} width={width} height={Math.round(width * 1.26)} alt={`Cover of ${book.title} by ${book.author}`} />
+  </picture>
+</a>

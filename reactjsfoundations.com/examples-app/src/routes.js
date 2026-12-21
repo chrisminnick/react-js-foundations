@@ -8,12 +8,7 @@ import ErrorBoundary from './chapter13/ErrorBoundary';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { github } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 
-const WpBlog = lazy(() => import('./WpBlog'));
-const WpBlogSP = lazy(() => import('./WpBlogSP'));
-const Introduction = lazy(() => import('./Introduction'));
-const WhereToBuy = lazy(() => import('./WhereToBuy'));
-const About = lazy(() => import('./About'));
-const HomePage = lazy(() => import('./HomePage'));
+const ExamplesHome = lazy(() => import('./ExamplesHome'));
 const Chapter01 = lazily(() => import('./chapter01'));
 const Chapter03 = lazily(() => import('./chapter03'));
 const Chapter04 = lazily(() => import('./chapter04'));
@@ -31,16 +26,7 @@ const Chapter17 = lazily(() => import('./chapter17'));
 export const routes = (
   <Switch>
     <Route exact path="/">
-      <HomePage />
-    </Route>
-    <Route path="/intro" component={Introduction} />
-    <Route path="/WhereToBuy" component={WhereToBuy} />
-    <Route path="/AboutChrisMinnick" component={About} />
-    <Route exact path="/blog/">
-      <WpBlog posts={10} title="ReactJS Foundations Blog and Errata" />
-    </Route>
-    <Route exact path="/blog/:id">
-      <WpBlogSP title="ReactJS Foundations Blog and Errata" />
+      <ExamplesHome />
     </Route>
     <Route path="/listing102">
       <Helmet>
@@ -4074,7 +4060,7 @@ export default Modal;
         <title>ReactJS Foundations: Using a ref to set keyboard focus</title>
       </Helmet>
       <h1>Listing 18-7: Using a ref to set keyboard focus</h1>
-      <PrevNext prev="/listing1806" next="/WhereToBuy" />
+      <PrevNext prev="/listing1806" next="/" />
 
       <SyntaxHighlighter language="javascript" style={github}>
         {`import {useState,useRef,useEffect} from 'react';

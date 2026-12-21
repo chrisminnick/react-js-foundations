@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Course details come from the WatzThis courseware catalog
+// (https://www.watzthis.com/courseware/).
+const pricePerStudentDay = 40;
+const catalog = 'https://www.watzthis.com/courseware/';
+
+const courses = [
+  {
+    name: 'Advanced React Development',
+    meta: '3 days · hands-on labs · updated for 2026',
+    outline: 'https://www.watzthis.com/courseware/advanced-react-development/',
+    summary:
+      'Brings working React developers up to current standards. Built on React 19, with eight hands-on labs that take a real app from legacy code to a modern, tested, optimized codebase.',
+    topics: [
+      'Modernizing a legacy React app',
+      'Routing and authentication with React Router 7 and Next.js',
+      'Choosing and using a state management tool, including Zustand',
+      'Server state with TanStack Query',
+      'React Server Components',
+      'Profiling and performance, including the React Compiler',
+      'Building a test suite from scratch',
+      'Working effectively with AI coding assistants',
+    ],
+  },
+  {
+    name: 'Professional ReactJS Development',
+    meta: '3 or 5 days · also available with TypeScript',
+    outline: 'https://www.watzthis.com/courseware/professional-reactjs-development/',
+    outlineTs: 'https://www.watzthis.com/courseware/professional-reactjs-development-using-typescript/',
+    summary:
+      'A complete introduction to modern front-end development with React, for experienced developers in any language. Students spend most of the course building a real-world e-commerce shopping cart.',
+    topics: [
+      'Modern JavaScript, modules, and JSX',
+      'Components, props, state, events, and forms',
+      'Styling, refs, lifecycle, and error boundaries',
+      'Data fetching, hooks, and custom hooks',
+      'React with TypeScript',
+      'Patterns and best practices',
+      'Test-driven development with Jest and React Testing Library',
+      'Redux and Redux Toolkit',
+      'Routing and deployment',
+      'Micro-frontends and GraphQL',
+    ],
+  },
+  {
+    name: 'Introduction to React Native',
+    meta: '3 days · hands-on labs',
+    outline: 'https://www.watzthis.com/courseware/introduction-to-react-native/',
+    summary:
+      'Build native iOS and Android apps with JavaScript and React. Especially useful for React web developers moving into mobile.',
+    topics: [
+      'Setting up with the React Native CLI and Expo',
+      'Building user interfaces with core components',
+      'Managing state',
+      'Forms with react-hook-form',
+      'Connecting to a GraphQL server',
+      'Platform-specific code',
+      'App security best practices',
+      'Development vs. production builds, and deploying apps',
+    ],
+  },
+];
+---
+
+<Base
+  title="React Training and Courseware from Chris Minnick"
+  description="Instructor-led React courses for development teams, and licensed React courseware for training companies, from the author of ReactJS Foundations."
+>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">Training and courseware</p>
+      <h1>React training from the author of ReactJS Foundations</h1>
+      <p class="lead">
+        I've been teaching React since 2015, to developers on three continents. I teach my courses to
+        teams and license the same courseware to training companies, so your developers learn from
+        material that's been tested in real classrooms.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/contact/?interest=training">Ask about training</a>
+        <a class="btn btn-outline" href="/contact/?interest=courseware">License courseware</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2 style="margin-top:0">Two ways to work with me</h2>
+      <div class="two-col">
+        <div>
+          <h3>Training for your team</h3>
+          <ul class="check-list">
+            <li>Private courses for your developers, live online or on site</li>
+            <li>Beginner through advanced, matched to your team's experience</li>
+            <li>Labs built around realistic apps, not toy examples</li>
+            <li>Content can be tailored to your stack and codebase</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Courseware for training companies</h3>
+          <ul class="check-list">
+            <li>Slides, instructor notes, hands-on labs, and complete source code</li>
+            <li>Kept up to date as React changes</li>
+            <li>Licensed per student, per day</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap narrow">
+      <h2 style="margin-top:0">React courses</h2>
+      <p class="price">
+        <strong>${pricePerStudentDay} per student, per day</strong> for any course.
+      </p>
+      {
+        courses.map((c) => (
+          <div class="course" style="background:#fff">
+            <h3>{c.name}</h3>
+            <p class="meta">{c.meta}</p>
+            <p>{c.summary}</p>
+            <ul class="check-list">
+              {c.topics.map((t) => <li>{t}</li>)}
+            </ul>
+            <p>
+              <a href={c.outline}>Full course outline</a>
+              {c.outlineTs && (
+                <>
+                  {' · '}
+                  <a href={c.outlineTs}>TypeScript edition</a>
+                </>
+              )}
+            </p>
+          </div>
+        ))
+      }
+      <p>
+        Need something else? See the <a href={catalog}>full WatzThis course catalog</a>, which also
+        covers JavaScript, Vue, Node.js, and AI. I also write custom courses.
+        <a href="/contact/?interest=other">Tell me what you're looking for</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="wrap narrow">
+      <h2 style="margin-top:0">Get a quote</h2>
+      <p class="lead">
+        Courses are ${pricePerStudentDay} per student, per day. Tell me about your team or your
+        training catalog, and I'll get back to you with dates and options.
+      </p>
+      <a class="btn btn-light" href="/contact/?interest=training">Contact me</a>
+    </div>
+  </section>
+</Base>

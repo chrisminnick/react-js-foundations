@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { social } from '../data/site.js';
+
+const books = [
+  'ReactJS Foundations',
+  "A Developer's Guide to Integrating AI into Applications",
+  'Coding with AI For Dummies',
+  'Microsoft Copilot For Dummies',
+  'Artificial Intelligence All-in-One For Dummies',
+  'JavaScript All-in-One For Dummies',
+  'Coding All-in-One For Dummies',
+  'Coding with JavaScript For Dummies',
+  'JavaScript For Kids For Dummies',
+  'Writing Computer Code',
+  'Adventures in Coding',
+];
+---
+
+<Base
+  title="About Chris Minnick, author of ReactJS Foundations"
+  description="Chris Minnick is a web developer, author, and trainer who has been teaching React since 2015."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="about-grid">
+        <img src="/images/chris-and-car.jpeg" width="300" height="400" alt="Chris Minnick" />
+        <div>
+          <p class="eyebrow">About the author</p>
+          <h1>Chris Minnick</h1>
+          <p class="lead">
+            Web developer, author, and trainer. I've been building for the web since 1997, writing
+            JavaScript since 1998, and teaching React since 2015.
+          </p>
+          <p>
+            I've been the lead front-end React developer for several startup companies and have built
+            or managed the building of web applications for some of the world's largest companies. I've
+            produced video courses for Pluralsight and O'Reilly Media, and through my company,
+            <a href={social.watzthis}>WatzThis, Inc.</a>, I write courseware and teach classes on
+            React, JavaScript, and AI for developers.
+          </p>
+          <h2>Books</h2>
+          <p>I've written more than a dozen books, including:</p>
+          <ul>
+            {books.map((b) => <li>{b}</li>)}
+          </ul>
+          <p><a href="https://amzn.to/2XgOdVy">See all my books on Amazon</a></p>
+          <div class="actions">
+            <a class="btn" href="/training/">React training and courseware</a>
+            <a class="btn btn-outline" href={social.website}>chrisminnick.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
