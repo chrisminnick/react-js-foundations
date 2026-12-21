@@ -139,3 +139,9 @@ form.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   section { padding: 2.5rem 0; }
 }
 .price { font-size: 1.15rem; background: #fff; border-left: 4px solid var(--red); padding: 0.75rem 1rem; border-radius: 6px; }
+.announce { background: var(--red); color: #fff; padding: 0.6rem 0; text-align: center; }
+.minibooks { padding-left: 1.5rem; }
+.minibooks li { margin-bottom: 0.9rem; }
+.minibooks li span { color: var(--muted); }
+.minibooks li.highlight strong { color: var(--red); }
+.tag { display: inline-block; margin-left: 0.5rem; background: var(--red); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.05rem 0.5rem; border-radius: 999px; vertical-align: middle; }

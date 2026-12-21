@@ -74,3 +74,38 @@ export const social = {
   website: 'https://chrisminnick.com',
   watzthis: 'https://www.watzthis.com',
 };
+
+// JavaScript All-in-One For Dummies, shown on /javascript/.
+// To announce a new edition, fill in `newEdition` (for example
+// { title: '2nd edition', when: 'coming in 2027', note: 'Sign up to hear when it ships.' })
+// and a banner appears at the top of the page and on the home page card.
+export const jsAio = {
+  title: 'JavaScript All-in-One For Dummies',
+  author: 'Chris Minnick',
+  publisher: 'Wiley',
+  isbn: '978-1-119-90683-4',
+  pages: 816,
+  amazon: 'https://www.amazon.com/dp/1119906830?tag=chrismincom-20',
+  dummies: 'https://www.dummies.com/book/javascript-all-in-one-for-dummies-298232',
+  booksAMillion: 'https://www.booksamillion.com/p/JavaScript-All-One-Dummies/Chris-Minnick/9781119906834',
+  newEdition: null,
+  books: [
+    {
+      name: 'JavaScript Fundamentals',
+      summary: 'Data, operators, flow control, arrays, objects, functions, classes, events, async code, and modules.',
+    },
+    { name: 'Meet Your Web Browser', summary: 'What a browser does and how to program it.' },
+    {
+      name: 'React',
+      summary: 'Getting started, JSX, components, and working with data and events.',
+      react: true,
+    },
+    { name: 'Vue', summary: 'Components, templates, data and reactivity, and events.' },
+    { name: 'Svelte', summary: 'Components, templates, directives, lifecycle, and reactivity.' },
+    { name: 'Sharpening Your Tools', summary: 'Building from scratch, optimizing and bundling, and testing.' },
+    {
+      name: 'Node.js',
+      summary: 'Streams, buffers, the file system, networking, databases, Express, and authentication.',
+    },
+  ],
+};

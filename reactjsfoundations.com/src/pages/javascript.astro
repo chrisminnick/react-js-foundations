@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { jsAio } from '../data/site.js';
+---
+
+<Base
+  title="JavaScript All-in-One For Dummies by Chris Minnick"
+  description="JavaScript All-in-One For Dummies covers JavaScript from the basics to advanced topics, with mini-books on React, Vue, Svelte, and Node.js."
+>
+  {
+    jsAio.newEdition && (
+      <div class="announce">
+        <div class="wrap">
+          <strong>New edition {jsAio.newEdition.when}.</strong> {jsAio.newEdition.note}
+        </div>
+      </div>
+    )
+  }
+  <section class="hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Also by Chris Minnick</p>
+      <h1>{jsAio.title}</h1>
+      <p class="subtitle">All of JavaScript in one book, from your first line of code to React and Node.js.</p>
+      <p class="lead">
+        Seven mini-books take you from JavaScript basics through the tools, frameworks, and runtimes
+        professional developers use, including a complete mini-book on React. If you're reading
+        ReactJS Foundations and want a stronger foundation in JavaScript itself, this is the
+        companion.
+      </p>
+      <div class="actions">
+        <a class="btn" href={jsAio.amazon}>Buy on Amazon</a>
+        <a class="btn btn-outline" href={jsAio.dummies}>See it at Dummies.com</a>
+      </div>
+      <p><small>Published by {jsAio.publisher}. ISBN {jsAio.isbn}. {jsAio.pages} pages.</small></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2 style="margin-top:0">Seven books in one</h2>
+      <ol class="minibooks">
+        {
+          jsAio.books.map((b) => (
+            <li class={b.react ? 'highlight' : undefined}>
+              <strong>{b.name}</strong>
+              {b.react && <span class="tag">React</span>}
+              <br />
+              <span>{b.summary}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2>Who it's for</h2>
+      <ul class="check-list">
+        <li>New coders who want to learn JavaScript from the beginning</li>
+        <li>Developers who know some JavaScript and want to fill in the gaps</li>
+        <li>Anyone comparing React, Vue, and Svelte before choosing one</li>
+        <li>Front-end developers ready to write server-side JavaScript with Node.js</li>
+      </ul>
+
+      <h2>Where to buy</h2>
+      <ul class="retailers">
+        <li><a class="btn btn-outline btn-small" href={jsAio.amazon}>Amazon</a></li>
+        <li><a class="btn btn-outline btn-small" href={jsAio.booksAMillion}>Books-A-Million</a></li>
+        <li><a class="btn btn-outline btn-small" href={jsAio.dummies}>Dummies.com</a></li>
+      </ul>
+
+      <h2>Learning JavaScript as a team?</h2>
+      <p>
+        I teach JavaScript and React to development teams and license the courseware.
+        <a href="/training/">See training and courseware</a>.
+      </p>
+    </div>
+  </section>
+</Base>

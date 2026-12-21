@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
-import { book, reviews } from '../data/site.js';
+import { book, reviews, jsAio } from '../data/site.js';
 ---
 
 <Base title="ReactJS Foundations by Chris Minnick: the book, React updates and React training">
@@ -71,6 +71,15 @@ import { book, reviews } from '../data/site.js';
             from the author of the book.
           </p>
           <a class="more" href="/training/">Explore training →</a>
+        </div>
+        <div class="card">
+          <h3>{jsAio.title}</h3>
+          <p>
+            {jsAio.newEdition && <strong>New edition {jsAio.newEdition.when}. </strong>}
+            All of JavaScript in one book, from the basics to advanced topics, with a complete
+            mini-book on React.
+          </p>
+          <a class="more" href="/javascript/">About the book →</a>
         </div>
       </div>
     </div>
