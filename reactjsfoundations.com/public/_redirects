@@ -254,3 +254,4 @@
 /listing908            /examples/listing908  301!
 
 # The examples are a single-page app
+/examples/*           /examples/index.html  200
