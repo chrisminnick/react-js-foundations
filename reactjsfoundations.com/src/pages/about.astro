@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import { social } from '../data/site.js';
 
 const books = [
-  'ReactJS Foundations',
+  { name: 'Claude Code For Dummies', note: 'coming in 2027' },
+  { name: 'ReactJS Foundations', href: '/book/' },
   "A Developer's Guide to Integrating AI into Applications",
   'Coding with AI For Dummies',
   'Microsoft Copilot For Dummies',
   'Artificial Intelligence All-in-One For Dummies',
-  'JavaScript All-in-One For Dummies',
+  { name: 'JavaScript All-in-One For Dummies', href: '/javascript/' },
   'Coding All-in-One For Dummies',
   'Coding with JavaScript For Dummies',
   'JavaScript For Kids For Dummies',
@@ -35,14 +36,25 @@ const books = [
           <p>
             I've been the lead front-end React developer for several startup companies and have built
             or managed the building of web applications for some of the world's largest companies. I've
-            produced video courses for Pluralsight and O'Reilly Media, and through my company,
+            produced video courses for Pluralsight and O'Reilly Media, and through my company,{' '}
             <a href={social.watzthis}>WatzThis, Inc.</a>, I write courseware and teach classes on
             React, JavaScript, and AI for developers.
           </p>
           <h2>Books</h2>
           <p>I've written more than a dozen books, including:</p>
           <ul>
-            {books.map((b) => <li>{b}</li>)}
+            {
+              books.map((b) =>
+                typeof b === 'string' ? (
+                  <li>{b}</li>
+                ) : (
+                  <li>
+                    {b.href ? <a href={b.href}>{b.name}</a> : b.name}
+                    {b.note && <span class="optional"> ({b.note})</span>}
+                  </li>
+                )
+              )
+            }
           </ul>
           <p><a href="https://amzn.to/2XgOdVy">See all my books on Amazon</a></p>
           <div class="actions">

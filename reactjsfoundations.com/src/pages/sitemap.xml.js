@@ -1,5 +1,5 @@
 // A small sitemap of the site's main pages.
-const pages = ['/', '/book/', '/whats-new/', '/training/', '/about/', '/contact/', '/examples/'];
+const pages = ['/', '/book/', '/javascript/', '/whats-new/', '/training/', '/about/', '/contact/', '/examples/'];
 
 export function GET({ site }) {
   const urls = pages
