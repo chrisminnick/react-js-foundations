@@ -10,6 +10,11 @@ const MainNav = lazy(() => import('./MainNav'));
 
 function App(props) {
   const location = useLocation();
+  // One address per example, without query strings or a trailing slash. The
+  // examples home page keeps its slash, to match sitemap.xml.
+  const canonical = `https://www.reactjsfoundations.com/examples${
+    location.pathname.replace(/\/+$/, '') || '/'
+  }`;
   return (
     <>
       <Helmet>
@@ -18,10 +23,8 @@ function App(props) {
           name="description"
           content="Code examples, tutorials, updates, downloads, and blog for ReactJS Foundations by Chris Minnick. Get up to speed on building applications with ReactJS."
         />
-        <meta
-          property="og:url"
-          content={`https://www.reactjsfoundations.com/examples${location.pathname}${location.search}`}
-        />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
         <meta
           property="og:image"
           content="https://www.reactjsfoundations.com/images/cover.jpg"
